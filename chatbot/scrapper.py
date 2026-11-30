@@ -33,9 +33,9 @@ def fetch_website_contents(url):
     truncate to 2,000 characters as a sensible limit
     """
     _, soup = _fetch_soup(url)
-    title = soup.title.string if soup.title else "No title found"
+    title = soup.title.get_text(" ", strip=True) if soup.title else "No title found"
     if soup.body:
-        for irrelevant in soup.body(["script", "style", "img", "input"]):
+        for irrelevant in soup.body(["script", "style", "img", "input", "noscript", "svg"]):
             irrelevant.decompose()
         text = soup.body.get_text(separator="\n", strip=True)
     else:

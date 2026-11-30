@@ -15,6 +15,25 @@ class FetchWebsiteTests(unittest.TestCase):
                     get.assert_not_called()
 
     @patch("scrapper.requests.get")
+    def test_content_extraction_uses_title_text_and_omits_non_content_elements(self, get):
+        get.return_value = Mock(
+            content=(
+                b"<html><head><title>  Example site  </title></head>"
+                b"<body>Useful text<script>script text</script><style>style text</style>"
+                b"<noscript>fallback text</noscript><svg>icon text</svg></body></html>"
+            )
+        )
+
+        content = scrapper.fetch_website_contents("https://example.com")
+
+        self.assertTrue(content.startswith("Example site\n\n"))
+        self.assertIn("Useful text", content)
+        self.assertNotIn("script text", content)
+        self.assertNotIn("style text", content)
+        self.assertNotIn("fallback text", content)
+        self.assertNotIn("icon text", content)
+
+    @patch("scrapper.requests.get")
     def test_content_request_has_a_timeout(self, get):
         get.return_value = Mock(content=b"<html><body>Example</body></html>")
 
