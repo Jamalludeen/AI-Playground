@@ -2,12 +2,12 @@
 
 Small Python experiments for web scraping and AI-generated responses.
 
-- `website-summarizer/` fetches a webpage and summarizes its content with Gemini and Ollama.
+- `website-summarizer/` fetches a webpage and summarizes its content with Gemini.
 - `chatbot/` contains a Jupyter Notebook chatbot experiment.
 
 ## Website Summarizer
 
-The script fetches `https://www.udemy.com`, extracts up to 2,000 characters of page text, and asks a language model for a structured Markdown summary.
+The script fetches a webpage, extracts up to 2,000 characters of page text, and asks Gemini for a structured Markdown summary.
 
 ## Setup
 
@@ -25,26 +25,26 @@ Create a `.env` file in the repository root:
 
 ```dotenv
 GOOGLE_API_KEY=your_gemini_api_key
+WEBSITE_URL=https://www.udemy.com
+GEMINI_MODEL=gemini-4-hydrogen
 ```
 
 Keep API keys out of source control. `.env` is already excluded by `.gitignore`.
 
 ## Run
 
-Start Ollama and install `gemma3:270m` if you want the local Ollama request:
-
-```powershell
-ollama pull gemma3:270m
-```
-
-Then run the summarizer:
+Run the summarizer with the configured website:
 
 ```powershell
 Set-Location website-summarizer
 python main.py
 ```
 
-Change the URL passed to `fetch_website_contents(...)` in `main.py` to summarize another website.
+Override the configured website or model for one run:
+
+```powershell
+python main.py https://example.com --model gemini-4-hydrogen
+```
 
 ## Chatbot Notebook
 
@@ -60,4 +60,3 @@ Open `chatbot/main.ipynb` and select the project virtual environment as the note
 
 - Ensure the virtual environment is active and required packages are installed.
 - Verify `GOOGLE_API_KEY` is set in `.env`.
-- For Ollama errors, confirm Ollama is running on port `11434` and `gemma3:270m` is available.

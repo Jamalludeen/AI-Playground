@@ -1,3 +1,4 @@
+import argparse
 import os
 
 from dotenv import load_dotenv
@@ -57,10 +58,10 @@ def create_client():
     return OpenAI(base_url=GEMINI_BASE_URL, api_key=google_api_key)
 
 
-def summarize_website(url, client):
+def summarize_website(url, client, model=GEMINI_MODEL):
     website_content = fetch_website_contents(url)
     response = client.chat.completions.create(
-        model=GEMINI_MODEL,
+        model=model,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": f"Analyze this website content:\n\n{website_content}"},
@@ -69,9 +70,23 @@ def summarize_website(url, client):
     return response.choices[0].message.content
 
 
-def main():
+def main(argv=None):
+    load_dotenv()
+    parser = argparse.ArgumentParser(description="Summarize a webpage with Gemini.")
+    parser.add_argument(
+        "url",
+        nargs="?",
+        default=os.getenv("WEBSITE_URL", DEFAULT_URL),
+        help="HTTP(S) URL to summarize (defaults to WEBSITE_URL or Udemy)",
+    )
+    parser.add_argument(
+        "--model",
+        default=os.getenv("GEMINI_MODEL", GEMINI_MODEL),
+        help="Gemini model name (defaults to GEMINI_MODEL or the configured default)",
+    )
+    args = parser.parse_args(argv)
     client = create_client()
-    print("gemini: ", summarize_website(DEFAULT_URL, client))
+    print("gemini: ", summarize_website(args.url, client, model=args.model))
 
 
 if __name__ == "__main__":
