@@ -5,6 +5,15 @@ import scrapper
 
 
 class FetchWebsiteTests(unittest.TestCase):
+    def test_invalid_urls_are_rejected_before_requesting(self):
+        for invalid_url in ("", "example.com", "ftp://example.com", "https://"):
+            with self.subTest(url=invalid_url):
+                with patch("scrapper.requests.get") as get:
+                    with self.assertRaises(ValueError):
+                        scrapper.fetch_website_contents(invalid_url)
+
+                    get.assert_not_called()
+
     @patch("scrapper.requests.get")
     def test_content_request_has_a_timeout(self, get):
         get.return_value = Mock(content=b"<html><body>Example</body></html>")
