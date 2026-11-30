@@ -12,6 +12,7 @@ class FetchWebsiteTests(unittest.TestCase):
         scrapper.fetch_website_contents("https://example.com")
 
         self.assertEqual(get.call_args.kwargs["timeout"], scrapper.REQUEST_TIMEOUT)
+        get.return_value.raise_for_status.assert_called_once_with()
 
     @patch("scrapper.requests.get")
     def test_link_request_has_a_timeout(self, get):
@@ -20,6 +21,7 @@ class FetchWebsiteTests(unittest.TestCase):
         scrapper.fetch_website_links("https://example.com")
 
         self.assertEqual(get.call_args.kwargs["timeout"], scrapper.REQUEST_TIMEOUT)
+        get.return_value.raise_for_status.assert_called_once_with()
 
 
 if __name__ == "__main__":

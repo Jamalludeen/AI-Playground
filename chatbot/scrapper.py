@@ -15,6 +15,7 @@ def fetch_website_contents(url):
     truncate to 2,000 characters as a sensible limit
     """
     response = requests.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
     soup = BeautifulSoup(response.content, "html.parser")
     title = soup.title.string if soup.title else "No title found"
     if soup.body:
@@ -33,6 +34,7 @@ def fetch_website_links(url):
     Feel free to use a class and optimize it!
     """
     response = requests.get(url, headers=headers, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
     soup = BeautifulSoup(response.content, "html.parser")
     links = [link.get("href") for link in soup.find_all("a")]
     return [link for link in links if link]
