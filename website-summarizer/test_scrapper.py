@@ -34,6 +34,14 @@ class FetchWebsiteTests(unittest.TestCase):
         self.assertNotIn("icon text", content)
 
     @patch("scrapper.requests.get")
+    def test_content_is_limited_to_maximum_length(self, get):
+        get.return_value = Mock(content=b"<title>Page</title><body>" + (b"x" * 3_000) + b"</body>")
+
+        content = scrapper.fetch_website_contents("https://example.com")
+
+        self.assertEqual(len(content), scrapper.MAX_CONTENT_LENGTH)
+
+    @patch("scrapper.requests.get")
     def test_content_request_has_a_timeout(self, get):
         get.return_value = Mock(content=b"<html><body>Example</body></html>")
 
