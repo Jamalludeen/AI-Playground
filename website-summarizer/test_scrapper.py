@@ -44,12 +44,27 @@ class FetchWebsiteTests(unittest.TestCase):
 
     @patch("scrapper.requests.get")
     def test_link_request_has_a_timeout(self, get):
-        get.return_value = Mock(content=b"<html><a href='/about'>About</a></html>")
+        get.return_value = Mock(
+            content=b"<html><a href='/about'>About</a></html>",
+            url="https://example.com",
+        )
 
-        scrapper.fetch_website_links("https://example.com")
+        links = scrapper.fetch_website_links("https://example.com")
 
         self.assertEqual(get.call_args.kwargs["timeout"], scrapper.REQUEST_TIMEOUT)
         get.return_value.raise_for_status.assert_called_once_with()
+        self.assertEqual(links, ["https://example.com/about"])
+
+    @patch("scrapper.requests.get")
+    def test_links_are_resolved_against_redirected_page_url(self, get):
+        get.return_value = Mock(
+            content=b"<a href='../about'>About</a><a href=''>Empty</a><a>No URL</a>",
+            url="https://example.com/pages/index",
+        )
+
+        links = scrapper.fetch_website_links("https://example.com/start")
+
+        self.assertEqual(links, ["https://example.com/about"])
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 from urllib.parse import urlsplit
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 import requests
@@ -45,11 +46,13 @@ def fetch_website_contents(url):
 
 def fetch_website_links(url):
     """
-    Return the links on the webiste at the given url
-    I realize this is inefficient as we're parsing twice! This is to keep the code in the lab simple.
-    Feel free to use a class and optimize it!
+    Return the links on the website at the given URL as absolute URLs.
     """
-    _, soup = _fetch_soup(url)
-    links = [link.get("href") for link in soup.find_all("a")]
-    return [link for link in links if link]
+    response, soup = _fetch_soup(url)
+    base_url = response.url or url.strip()
+    return [
+        urljoin(base_url, link["href"].strip())
+        for link in soup.find_all("a", href=True)
+        if link["href"].strip()
+    ]
 
