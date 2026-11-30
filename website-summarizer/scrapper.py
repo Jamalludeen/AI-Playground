@@ -20,15 +20,19 @@ def _validate_url(url):
         raise ValueError("url must be an absolute HTTP(S) URL")
 
 
+def _fetch_soup(url):
+    _validate_url(url)
+    response = requests.get(url.strip(), headers=headers, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
+    return response, BeautifulSoup(response.content, "html.parser")
+
+
 def fetch_website_contents(url):
     """
     Return the title and contents of the website at the given url;
     truncate to 2,000 characters as a sensible limit
     """
-    _validate_url(url)
-    response = requests.get(url.strip(), headers=headers, timeout=REQUEST_TIMEOUT)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.content, "html.parser")
+    _, soup = _fetch_soup(url)
     title = soup.title.string if soup.title else "No title found"
     if soup.body:
         for irrelevant in soup.body(["script", "style", "img", "input"]):
@@ -45,9 +49,6 @@ def fetch_website_links(url):
     I realize this is inefficient as we're parsing twice! This is to keep the code in the lab simple.
     Feel free to use a class and optimize it!
     """
-    _validate_url(url)
-    response = requests.get(url.strip(), headers=headers, timeout=REQUEST_TIMEOUT)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.content, "html.parser")
+    _, soup = _fetch_soup(url)
     links = [link.get("href") for link in soup.find_all("a")]
     return [link for link in links if link]
