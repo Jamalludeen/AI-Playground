@@ -47,6 +47,30 @@ The notebook sanitizes each history entry to only its `role` and string `content
 passes only `user` and `assistant` entries. This avoids forwarding extra Gradio fields
 such as `metadata` to the OpenAI-compatible API.
 
+### Setup and Run
+
+Install the project dependencies from the repository root and provide a Groq API key in
+the root `.env` file:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+```dotenv
+GROQ_API_KEY=your_groq_api_key
+```
+
+Then start Jupyter with `RAG` as the working directory so the notebook's relative
+`knowledge-base/...` paths resolve correctly:
+
+```powershell
+Set-Location RAG
+jupyter notebook demo.ipynb
+```
+
+Run the notebook cells from top to bottom. The model name and Groq-compatible API
+endpoint are set in the setup cell (`MODEL` and `GROQ_BASE_URL`).
+
 ## Website Summarizer
 
 The script fetches a webpage, extracts up to 2,000 characters of page text, and asks Gemini for a structured Markdown summary.
