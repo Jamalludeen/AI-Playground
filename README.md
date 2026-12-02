@@ -34,6 +34,19 @@ space-delimited part of each filename; product keys use the full filename withou
 extension. Add or edit Markdown files in those two loaded folders to change the demo's
 retrievable content, then rerun the notebook's loading cells.
 
+### Retrieval and Chat Flow
+
+For each question, `get_relevant_context` removes punctuation, lowercases the remaining
+text, and splits it into words. Any word matching a knowledge-dictionary key adds the
+associated file contents to the prompt; if nothing matches, the prompt says that no
+additional context was found. The system prompt combines this context with instructions
+to answer briefly and admit uncertainty. Gradio conversation history is then added
+before the new user question and sent to the configured chat model.
+
+The notebook sanitizes each history entry to only its `role` and string `content`, and
+passes only `user` and `assistant` entries. This avoids forwarding extra Gradio fields
+such as `metadata` to the OpenAI-compatible API.
+
 ## Website Summarizer
 
 The script fetches a webpage, extracts up to 2,000 characters of page text, and asks Gemini for a structured Markdown summary.
