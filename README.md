@@ -14,6 +14,26 @@ in a question, and supplies those documents as context to a Groq-hosted chat mod
 This is a lightweight, file-backed retrieval experiment; it does not use a vector
 database or embeddings.
 
+### Knowledge Base
+
+The notebook expects these project-relative paths:
+
+```text
+RAG/
+  demo.ipynb
+  knowledge-base/
+    employees/   # employee profiles
+    products/    # product descriptions
+    contracts/   # present in the repository, not loaded by this notebook
+    company/     # present in the repository, not loaded by this notebook
+```
+
+At startup, the notebook reads files directly from `knowledge-base/employees/*` and
+`knowledge-base/products/*` into memory. Employee lookup keys come from the final
+space-delimited part of each filename; product keys use the full filename without its
+extension. Add or edit Markdown files in those two loaded folders to change the demo's
+retrievable content, then rerun the notebook's loading cells.
+
 ## Website Summarizer
 
 The script fetches a webpage, extracts up to 2,000 characters of page text, and asks Gemini for a structured Markdown summary.
