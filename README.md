@@ -4,6 +4,15 @@ Small Python experiments for web scraping and AI-generated responses.
 
 - `website-summarizer/` fetches a webpage and summarizes its content with Gemini.
 - `chatbot/` contains a Jupyter Notebook chatbot experiment.
+- `RAG/` contains a Gradio question-answering demo grounded in local company knowledge files.
+
+## RAG Demo
+
+The RAG prototype is implemented in [RAG/demo.ipynb](RAG/demo.ipynb). It loads selected
+Markdown files into an in-memory knowledge dictionary, finds documents whose keys appear
+in a question, and supplies those documents as context to a Groq-hosted chat model.
+This is a lightweight, file-backed retrieval experiment; it does not use a vector
+database or embeddings.
 
 ## Website Summarizer
 
