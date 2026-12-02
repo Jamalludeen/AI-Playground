@@ -71,6 +71,22 @@ jupyter notebook demo.ipynb
 Run the notebook cells from top to bottom. The model name and Groq-compatible API
 endpoint are set in the setup cell (`MODEL` and `GROQ_BASE_URL`).
 
+### Scope and Troubleshooting
+
+- Retrieval is exact keyword-to-key matching after punctuation removal, not semantic
+  search. Ask questions using an employee key or product name represented in the
+  knowledge dictionary.
+- The current notebook loads employee and product files only. Files under `company/`
+  and `contracts/` are not included in answers unless the loading logic is extended.
+- The employee key is only the last name token in each filename. People sharing that
+  token can overwrite one another in the dictionary; use distinct filename keys or
+  adjust the loader if this affects your data.
+- If the key is missing, verify `GROQ_API_KEY` in the root `.env` file and rerun the
+  setup cell. If knowledge is empty or unrelated, confirm Jupyter was started from
+  `RAG` and rerun the file-loading cells after changing the Markdown files.
+- If the API rejects a request, rerun the chat function cell and confirm history is
+  reduced to `role` and string `content` fields before messages are sent.
+
 ## Website Summarizer
 
 The script fetches a webpage, extracts up to 2,000 characters of page text, and asks Gemini for a structured Markdown summary.
