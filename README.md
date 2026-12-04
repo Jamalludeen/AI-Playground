@@ -53,8 +53,14 @@ Install the project dependencies from the repository root and provide a Groq API
 the root `.env` file:
 
 ```powershell
+py -3.13 -m venv .venv-rag313
+.\.venv-rag313\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 ```
+
+On Windows, use Python 3.13 for the pinned RAG dependencies. The pinned NumPy and SciPy
+versions do not provide Python 3.15 wheels, so pip tries to build NumPy from source and
+requires a C compiler.
 
 ```dotenv
 GROQ_API_KEY=your_groq_api_key
