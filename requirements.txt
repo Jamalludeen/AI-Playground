@@ -22,7 +22,9 @@ tiktoken==0.14.0
 torch==2.15.0
 transformers==5.25.1
 
-# Pinned below the latest versions: on Windows, Smart App Control blocks compiled files in newer releases
+# On Windows, use Python 3.13: these pins do not have Python 3.15 wheels, so pip
+# tries to compile them. Pinned below the latest versions because Smart App
+# Control blocks compiled files in newer releases.
 numpy==2.4.6
 scipy==1.15.3
 
